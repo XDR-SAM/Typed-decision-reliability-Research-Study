@@ -1,0 +1,4 @@
+{
+  "ssh_target": "ubuntu@cfpb-vps.example.org",
+  "identity_file": "%USERPROFILE%/.ssh/id_ed25519"
+}

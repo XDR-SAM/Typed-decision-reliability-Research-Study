@@ -1,0 +1,36 @@
+[Unit]
+Description=CFPB frozen CPU evaluation and final research bundle
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/mnt/cfpb-research
+StartLimitIntervalSec=3600
+StartLimitBurst=3
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/cfpb-research-controller.env
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/cfpb-laya-runner
+ExecStart=/home/ubuntu/cfpb-laya-runner/runtime/bin/python /home/ubuntu/cfpb-laya-runner/code/analysis_controller.py
+Restart=on-failure
+RestartSec=60
+OOMPolicy=kill
+TimeoutStopSec=60
+KillMode=control-group
+UMask=0077
+Nice=15
+CPUQuota=50%
+MemoryMax=1500M
+TasksMax=32
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/ubuntu/cfpb-laya-runner /mnt/cfpb-research
+RestrictSUIDSGID=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

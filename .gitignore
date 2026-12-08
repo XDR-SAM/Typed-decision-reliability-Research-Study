@@ -1,4 +1,8 @@
 .venv/
+.controller-venv/
+.controller-secrets/
+research-project/research/execution/runtime/
+research-project/research/execution/pilot_preserved.zip
 __pycache__/
 .pytest_cache/
 .mplcache/

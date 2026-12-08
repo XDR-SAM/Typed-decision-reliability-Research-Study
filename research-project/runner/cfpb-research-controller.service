@@ -1,0 +1,35 @@
+[Unit]
+Description=CFPB Laya persistent research controller
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/mnt/cfpb-research
+StartLimitIntervalSec=3600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/cfpb-research-controller.env
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/cfpb-laya-runner
+ExecStart=/home/ubuntu/cfpb-laya-runner/runtime/bin/python /home/ubuntu/cfpb-laya-runner/code/controller.py --base /home/ubuntu/cfpb-laya-runner
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=75
+UMask=0077
+Nice=10
+CPUQuota=25%
+MemoryMax=256M
+TasksMax=32
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/ubuntu/cfpb-laya-runner
+ReadWritePaths=/mnt/cfpb-research
+RestrictSUIDSGID=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
